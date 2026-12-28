@@ -1,0 +1,17 @@
+﻿<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elevator Converter</title>
+<body style="font-family:sans-serif;text-align:center;padding:40px;background:#0b1120;color:white">
+<h2>Europe to US Floor</h2>
+<input id="floor" type="number" min="0" placeholder="Europe floor" style="font-size:20px;padding:12px">
+<p><button onclick="convert()" style="font-size:20px;padding:12px 28px">Convert</button></p>
+<h2 id="result"></h2>
+<script>
+function convert() {
+  const text = document.getElementById("floor").value;
+  const n = Number(text);
+  document.getElementById("result").textContent =
+    text !== "" && Number.isInteger(n) && n >= 0 ? "US floor: " + (n + 1) : "Enter 0 or a higher whole number";
+}
+</script>
